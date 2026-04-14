@@ -1,0 +1,23 @@
+{% extends 'menu/base.html' %}
+
+{% block title %}Inventario - FoodPlease{% endblock %}
+
+{% block content %}
+    <h2>Nuestro Menú</h2>
+    <hr>
+    
+    {% if productos %}
+        <ul>
+            {% for producto in productos %}
+                <li style="margin-bottom: 15px;">
+                    <strong>{{ producto.nombre }}</strong> - ${{ producto.precio }}
+                    <br>
+                    <!-- Enlace dinámico hacia la vista de detalle -->
+                    <a href="{% url 'menu:detalle' producto.pk %}" style="color: #20c997; text-decoration: none;">Ver Detalle del Plato &rarr;</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aún no hay platos registrados en el menú.</p>
+    {% endif %}
+{% endblock %}

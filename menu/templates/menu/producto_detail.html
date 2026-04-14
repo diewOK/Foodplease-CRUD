@@ -1,0 +1,24 @@
+{% extends 'menu/base.html' %}
+
+{% block title %}{{ producto.nombre }} - FoodPlease{% endblock %}
+
+{% block content %}
+    <h2>{{ producto.nombre }}</h2>
+    <hr>
+    
+    <p><strong>Precio:</strong> ${{ producto.precio }}</p>
+    <p><strong>Descripción:</strong> {{ producto.descripcion|default:"Sin descripción para este plato." }}</p>
+    
+    <p>
+        <strong>Estado:</strong> 
+        {% if producto.disponible %}
+            <span style="color: green; font-weight: bold;">Disponible para pedir</span>
+        {% else %}
+            <span style="color: red; font-weight: bold;">Agotado por el momento</span>
+        {% endif %}
+    </p>
+
+    <div style="margin-top: 30px;">
+        <a href="{% url 'menu:lista' %}" style="text-decoration: none; color: #555;">&larr; Volver al Menú Principal</a>
+    </div>
+{% endblock %}

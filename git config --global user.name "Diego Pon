@@ -1,0 +1,2 @@
+git config --global user.name "Diego Ponce"
+git config --global user.email "diego.ponce.unab@gmail.com"
